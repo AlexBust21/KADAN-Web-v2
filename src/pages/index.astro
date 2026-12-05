@@ -1,4 +1,7 @@
 ---
+// Kenny Bustillo 04/12/2026
+// index.astro genera la portada en la raíz del sitio. Acá preparo las rutas y
+// los datos de los enlaces antes de escribir el HTML que recibe el navegador.
 import Icon from '../components/Icon.astro';
 import { servicios } from '../data/services';
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -8,9 +11,10 @@ const servicesUrl = sitePath('servicios/');
 const cabalUrl = sitePath('cabal-pos/');
 
 // Kenny Bustillo 04/12/2026
-// x e y ubican cada enlace en el lienzo de 640 por 435. La plantilla pasa
-// esos valores a porcentajes para que el enlace se mueva junto al dibujo
-// al cambiar de tamaño. service indica qué detalle abre cada punto en la página de Servicios.
+// x e y ubican cada enlace en el lienzo de 640 por 435. Los paso a porcentajes
+// en --nx y --ny para mantener la misma posición cuando cambia el ancho.
+// service es la posición del servicio en la lista de services.ts. Lo uso tanto
+// para la etiqueta accesible como para el #servicio-N que abre el detalle.
 const constelaciones = [
  {key:'brain',label:'Automatización e IA',x:320,y:49,service:2},
  {key:'software',label:'Software',x:120,y:111,service:0},
@@ -27,8 +31,9 @@ const constelaciones = [
   currentPath=""
 >
   {/* Kenny Bustillo 04/12/2026
-      La portada presenta el trabajo de KADAN. Cada punto del globo conserva
-      su posición y enlaza al detalle correspondiente en Servicios. */}
+      El canvas dibuja el globo y las líneas. Con map creo por encima un enlace
+      real para cada punto, con su texto y destino. Así el enlace también se
+      puede abrir tocándolo o seleccionándolo con el teclado. */}
   <section class="hero" id="inicio" aria-labelledby="titulo">
     <div class="hero-grid"></div>
     <div class="shell hero-inner">
@@ -65,8 +70,9 @@ const constelaciones = [
   </section>
 
   {/* Kenny Bustillo 04/12/2026
-      Dejo un resumen y un enlace para cada página. Los ids conservan los
-      destinos de los enlaces anteriores a secciones de la portada. */}
+      Cada article resume una página y enlaza a su ruta. Sus ids mantienen
+      funcionando los enlaces que apuntaban a estas secciones en la primera
+      versión de la portada, por ejemplo /#soluciones. */}
   <section class="section" aria-label="Servicios, Cabal POS y Nosotros">
     <div class="shell home-overview">
       <article id="servicios">
@@ -88,8 +94,9 @@ const constelaciones = [
   </section>
 
   {/* Kenny Bustillo 04/12/2026
-      Mantengo visible el botón de WhatsApp mientras se define el número de
-      contacto. El correo recibe las consultas durante ese tiempo. */}
+      El enlace mailto usa el correo que también recibe las consultas de Cabal POS.
+      El botón de WhatsApp sigue visible. disabled impide activarlo mientras
+      definimos el número y aria-describedby lo conecta con su mensaje de estado. */}
   <section id="contacto" class="contact section" aria-labelledby="contacto-titulo">
     <div class="shell contact-in">
       <div>
@@ -109,4 +116,7 @@ const constelaciones = [
     </div>
   </section>
 </SiteLayout>
+{/* Kenny Bustillo 04/12/2026
+    Cargo hero.ts solo desde Inicio. El script encuentra el canvas, arranca
+    el dibujo y escucha el botón para pausar o reanudar el movimiento. */}
 <script>import '../scripts/hero';</script>

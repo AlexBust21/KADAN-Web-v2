@@ -1,6 +1,8 @@
 // Kenny Bustillo 04/12/2026
-// En cada tarjeta dejo un resumen. Al abrirla muestro cómo abordamos
-// el servicio y qué podemos entregar. Mantengo el orden que usa el globo.
+// Cada objeto alimenta una tarjeta de Servicios. name y desc quedan visibles.
+// detail explica el alcance al abrirla y scope contiene los entregables.
+// Si cambio el orden, reviso también service en las constelaciones de index.astro,
+// porque ese número apunta a la posición de la tarjeta en esta lista.
 export const servicios = [
   {
     icon: 'code',

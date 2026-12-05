@@ -1,15 +1,21 @@
 ---
+// Kenny Bustillo 04/12/2026
+// En este bloque preparo los datos con los que Astro genera /cabal-pos/.
+// La plantilla compartida pone el encabezado y el pie. El script de abajo
+// se carga en el navegador y cambia las capturas cuando alguien las recorre.
 import Icon from '../components/Icon.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { contactEmail, media } from '../lib/site';
 
 // Kenny Bustillo 04/12/2026
-// Preparo el asunto de la consulta para identificar las solicitudes de Cabal POS.
+// mailto abre la aplicación de correo que tiene configurada el visitante.
+// encodeURIComponent prepara los espacios y acentos del asunto para la URL.
 const demo = `mailto:${contactEmail}?subject=${encodeURIComponent('Demostración de Cabal POS')}`;
 
 // Kenny Bustillo 04/12/2026
-// Ordeno la galería desde el inicio de sesión hasta los módulos. Las
-// leyendas indican qué se puede ver en cada captura de la instalación demo.
+// Esta lista decide el orden de la galería. file es el nombre sin .webp en
+// public/media/cabal-pos/, title se ve en el visor y caption explica la pantalla.
+// La galería arranca en capturas[0]. Si agrego otra, el total sale de la lista.
 const capturas = [
   { file: '01-login', title: 'Inicio de sesión', caption: 'Acceso a Cabal POS con la cuenta del comercio.' },
   { file: '02-caja', title: 'Punto de venta', caption: 'Búsqueda de productos, carrito y cobro desde caja.' },
@@ -29,8 +35,8 @@ const captureUrl = (file: string) => media(`cabal-pos/${file}.webp`);
 const firstCapture = capturas[0];
 
 // Kenny Bustillo 04/12/2026
-// Presento los flujos de Cabal POS que suelen interesar primero a un
-// comercio. Cada tarjeta explica qué puede hacer el negocio con esa función.
+// Cada objeto de esta lista genera una tarjeta en «Módulos y funciones».
+// Puedo editar las tarjetas sin cambiar el orden de las capturas.
 const destacadosCabal = [
   {
     name: 'Punto de venta y turnos',
@@ -83,8 +89,9 @@ const destacadosCabal = [
 ];
 
 // Kenny Bustillo 04/12/2026
-// Replico los nombres y grupos del menú comercial de Cabal POS para que
-// se puedan consultar todas sus opciones desde un solo desplegable.
+// Agrupo las opciones tal como se consultan en el menú comercial. reduce
+// empieza con cero y suma las opciones de cada grupo para mostrar el total
+// en el título del desplegable.
 const menuCabal = [
   {
     name: 'Operación',
@@ -113,10 +120,9 @@ const totalOpcionesCabal = menuCabal.reduce((total, group) => total + group.item
   currentPath="cabal-pos/"
 >
   {/* Kenny Bustillo 04/12/2026
-      Presento Cabal POS con un recorrido por sus pantallas. Las miniaturas
-      permiten elegir un módulo y la captura activa se puede ampliar.
-      Las tarjetas ofrecen un recorrido por las funciones principales.
-      Debajo se puede abrir el menú completo. La demo abre el correo de KADAN. */}
+      feature distribuye la explicación y la galería en dos columnas. En
+      pantallas estrechas las apila y la imagen usa el ancho disponible.
+      El botón de demostración reutiliza el correo de contacto del sitio. */}
   <section id="soluciones" class="section product" aria-labelledby="cabal-titulo">
     <div class="shell">
       <div class="eyebrow"><i></i> Soluciones</div>
@@ -127,10 +133,15 @@ const totalOpcionesCabal = menuCabal.reduce((total, group) => total + group.item
           <p>Controlá desde el cobro en caja hasta la compra, la entrega de pedidos y el cierre contable. Cabal POS admite una o varias sucursales y cuenta con versiones para web, Windows y Android.</p>
           <a class="btn primary" href={demo}>Solicitar demostración</a>
         </div>
+        {/* Kenny Bustillo 04/12/2026
+            figure agrupa la primera imagen, su leyenda y los controles.
+            width y height le dan al navegador la proporción de la captura
+            mientras carga el archivo. aria-live anuncia los cambios de leyenda. */}
         <section class="product-screen" id="galeria-cabal" aria-label="Galería de Cabal POS">
           <figure>
             <button type="button" id="ampliar-captura" class="product-screen-trigger" aria-haspopup="dialog" aria-controls="visor-cabal" aria-label="Ampliar la captura seleccionada">
               <img id="cabal-captura" src={captureUrl(firstCapture.file)} width="1440" height="900" alt={firstCapture.title} decoding="async"/>
+              <span class="gallery-enlarge" aria-hidden="true">Ampliar captura</span>
             </button>
             <figcaption>
               <div class="gallery-caption" aria-live="polite">
@@ -144,6 +155,10 @@ const totalOpcionesCabal = menuCabal.reduce((total, group) => total + group.item
               </div>
             </figcaption>
           </figure>
+          {/* Kenny Bustillo 04/12/2026
+              Guardo la ruta, el título y la leyenda en atributos data-* de
+              cada botón. El script los lee con dataset. aria-pressed marca
+              la miniatura activa y loading="lazy" pospone las imágenes lejanas. */}
           <div class="gallery-thumbnails" id="cabal-miniaturas" role="group" aria-label="Pantallas de Cabal POS">
             {capturas.map((capture, index) => (
               <button
@@ -161,6 +176,10 @@ const totalOpcionesCabal = menuCabal.reduce((total, group) => total + group.item
           <p class="gallery-note">Capturas de Cabal POS con datos de demostración.</p>
         </section>
       </div>
+      {/* Kenny Bustillo 04/12/2026
+          Recorro los destacados para armar las tarjetas y el menú comercial
+          para armar las listas. El par details y summary abre el directorio
+          con el comportamiento que ya trae el navegador. */}
       <section class="product-modules" aria-labelledby="modulos-cabal">
         <h3 id="modulos-cabal">Módulos y funciones de Cabal POS</h3>
         <p class="module-context">La disponibilidad de las funciones depende de la configuración del comercio y los permisos de cada usuario.</p>
@@ -191,8 +210,9 @@ const totalOpcionesCabal = menuCabal.reduce((total, group) => total + group.item
   </section>
 
   {/* Kenny Bustillo 04/12/2026
-      Las flechas cambian de captura dentro del diálogo. El botón Cerrar y
-      la imagen ampliada siguen cerrando el visor con el formulario nativo. */}
+      El diálogo se abre con showModal() y queda encima de la página. Los
+      botones de las flechas solo cambian de captura. En los formularios con
+      method="dialog", tocar Cerrar o la imagen cierra el diálogo sin enviar datos. */}
   <dialog class="product-preview" id="visor-cabal" aria-labelledby="visor-cabal-titulo">
     <div class="product-preview-content">
       <div class="product-preview-header">
@@ -222,8 +242,9 @@ const totalOpcionesCabal = menuCabal.reduce((total, group) => total + group.item
 </SiteLayout>
 <script>
   // Kenny Bustillo 04/12/2026
-  // Identifico el botón que amplía la captura y las partes del diálogo que
-  // se actualizan al cambiar de pantalla.
+  // En el navegador, busco por id los elementos que Astro ya dejó en el HTML.
+  // Le indico a TypeScript qué tipo tiene cada uno para poder usar propiedades
+  // como src en la imagen y métodos como showModal() en el diálogo.
   const trigger = document.querySelector<HTMLButtonElement>('#ampliar-captura')!;
   const preview = document.querySelector<HTMLDialogElement>('#visor-cabal')!;
   const previewImage = document.querySelector<HTMLImageElement>('#visor-cabal-imagen')!;
@@ -231,10 +252,12 @@ const totalOpcionesCabal = menuCabal.reduce((total, group) => total + group.item
   const previewCounter = document.querySelector<HTMLElement>('#visor-cabal-indice')!;
   const previewPrevious = document.querySelector<HTMLButtonElement>('#visor-cabal-anterior')!;
   const previewNext = document.querySelector<HTMLButtonElement>('#visor-cabal-siguiente')!;
+  const previewPicture = preview.querySelector<HTMLButtonElement>('.product-preview-image')!;
 
   // Kenny Bustillo 04/12/2026
-  // Elijo la captura a partir de la miniatura activa. Mantengo sincronizados
-  // la imagen, su leyenda, el contador y los controles anterior y siguiente.
+  // selected guarda la posición en la lista de botones. Empieza en 0, aunque
+  // el contador visible empieza en 1. showCapture usa la miniatura como fuente
+  // para actualizar el texto, la imagen y el estado de los controles.
   const image = document.querySelector<HTMLImageElement>('#cabal-captura')!;
   const title = document.querySelector<HTMLElement>('#cabal-captura-titulo')!;
   const caption = document.querySelector<HTMLElement>('#cabal-captura-leyenda')!;
@@ -270,6 +293,9 @@ const totalOpcionesCabal = menuCabal.reduce((total, group) => total + group.item
     if (thumbnail.right > strip.right) thumbnails.scrollBy({ left: thumbnail.right - strip.right });
   }
 
+  // Kenny Bustillo 04/12/2026
+  // Tanto las miniaturas como Anterior y Siguiente llaman a showCapture.
+  // Cualquier control deja ambas vistas en la misma posición del recorrido.
   slides.forEach((slide, index) => slide.addEventListener('click', () => showCapture(index)));
   previous.addEventListener('click', () => showCapture(selected - 1));
   next.addEventListener('click', () => showCapture(selected + 1));
@@ -302,6 +328,43 @@ const totalOpcionesCabal = menuCabal.reduce((total, group) => total + group.item
     event.preventDefault();
     showCapture(selected + (event.key === 'ArrowLeft' ? -1 : 1));
   });
+
+  // Kenny Bustillo 04/12/2026
+  // Guardo dónde y cuándo empieza el toque. Un toque breve en el mismo sitio
+  // cierra el visor. Para cambiar de pantalla pido al menos 48 px de movimiento
+  // principalmente horizontal. Dejo los gestos con varios dedos al navegador.
+  let touchStart: { point: Touch; time: number } | undefined;
+
+  previewPicture.addEventListener('touchstart', event => {
+    touchStart = event.touches.length === 1
+      ? { point: event.touches[0], time: event.timeStamp }
+      : undefined;
+  });
+  previewPicture.addEventListener('touchcancel', () => {
+    touchStart = undefined;
+  });
+  previewPicture.addEventListener('touchend', event => {
+    const start = touchStart;
+    touchStart = undefined;
+    if (!start || event.touches.length) return;
+
+    const end = event.changedTouches[0];
+    const x = end.clientX - start.point.clientX;
+    const y = end.clientY - start.point.clientY;
+
+    // Kenny Bustillo 04/12/2026
+    // Si puedo cancelar el toque final, cierro acá para responder al instante
+    // y evitar un segundo clic. El formulario sigue cerrando con mouse y teclado.
+    if (Math.hypot(x, y) <= 8 && event.timeStamp - start.time < 500 && event.cancelable) {
+      event.preventDefault();
+      preview.close();
+      return;
+    }
+    if (Math.abs(x) < 48 || Math.abs(x) <= Math.abs(y) * 1.5) return;
+
+    if (event.cancelable) event.preventDefault();
+    showCapture(selected + (x < 0 ? 1 : -1));
+  }, { passive: false });
 
   // Kenny Bustillo 04/12/2026
   // Un clic en el fondo llega al diálogo. Al cerrarlo por cualquier medio,

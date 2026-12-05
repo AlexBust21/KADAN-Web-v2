@@ -1,9 +1,14 @@
 ---
+// Kenny Bustillo 04/12/2026
+// Astro crea la ruta /nosotros/ a partir del nombre de este archivo en src/pages.
+// Lo que escribo entre las dos líneas de tres guiones prepara los datos cuando
+// Astro genera el HTML. Acá importo la plantilla que trae el menú y el pie.
 import SiteLayout from '../layouts/SiteLayout.astro';
 
 // Kenny Bustillo 04/12/2026
-// Organizo la experiencia como capacidades del equipo. Cada texto explica
-// qué aporta esa experiencia a un proyecto de KADAN.
+// Cada objeto representa una tarjeta. name va en el encabezado y desc en el
+// párrafo. Puedo cambiar el orden o agregar otro objeto acá y la plantilla
+// se encarga de generar las tarjetas en ese mismo orden.
 const experiencia = [
   {
     name: 'Sistemas financieros y de gestión',
@@ -19,14 +24,19 @@ const experiencia = [
   },
 ];
 ---
+{/* Kenny Bustillo 04/12/2026
+    Desde acá armo el HTML de esta página. Le paso a SiteLayout el título de
+    la pestaña, la descripción para buscadores y la ruta que debe marcar en
+    el menú. Lo que pongo entre sus etiquetas se inserta en el <slot/> del layout. */}
 <SiteLayout
   title="Nosotros | KADAN Technology Group"
   description="Conocé la experiencia, misión y visión del equipo hondureño de ingeniería de software de KADAN Technology Group."
   currentPath="nosotros/"
 >
   {/* Kenny Bustillo 04/12/2026
-      Presento la experiencia de KADAN por áreas de trabajo. La misión explica
-      lo que resolvemos hoy y la visión marca el alcance que buscamos en la región. */}
+      Con id="equipo" puedo enlazar a esta sección. aria-labelledby apunta
+      al id del h1 para que un lector de pantalla la anuncie como «Quiénes somos».
+      .shell centra el contenido y .section-head acomoda el título y la introducción. */}
   <section id="equipo" class="section about" aria-labelledby="equipo-titulo">
     <div class="shell">
       <div class="eyebrow"><i></i> KADAN Technology Group</div>
@@ -34,21 +44,29 @@ const experiencia = [
         <h1 id="equipo-titulo" class="page-title">Quiénes somos<span>.</span></h1>
         <p>Somos un equipo hondureño de ingeniería de software con formación en sistemas y dirección empresarial. Conocemos el trabajo de llevar una aplicación a producción y responder cuando de ella dependen el equipo y la operación.</p>
       </div>
+      {/* Kenny Bustillo 04/12/2026
+          Las llaves me dejan usar JavaScript en la plantilla. Con map recorro
+          experiencia y devuelvo un article por área. Astro escribe esas tarjetas
+          en el HTML. experience-grid define cuántas caben por fila según el ancho. */}
       <div class="experience-grid">
         {experiencia.map(area => (
           <article>
-            <h3>{area.name}</h3>
+            <h2>{area.name}</h2>
             <p>{area.desc}</p>
           </article>
         ))}
       </div>
+      {/* Kenny Bustillo 04/12/2026
+          Escribo la misión y la visión directamente porque sus bloques son fijos.
+          Uso h2 porque ambos temas dependen del h1. En site.css, purpose-grid
+          los pone lado a lado en escritorio y uno debajo del otro en el teléfono. */}
       <div class="purpose-grid">
         <article>
-          <h3>Misión</h3>
+          <h2>Misión</h2>
           <p>Diseñamos e integramos software empresarial a partir de cómo opera cada organización. Convertimos procesos críticos en flujos trazables, conectamos la información entre áreas y automatizamos tareas repetitivas para que los equipos puedan operar con control y tomar decisiones con datos confiables.</p>
         </article>
         <article>
-          <h3>Visión</h3>
+          <h2>Visión</h2>
           <p>Consolidar a KADAN, desde Honduras, como un referente centroamericano en arquitectura e integración de software empresarial. Buscamos ser el socio tecnológico que acompaña a las empresas desde sus primeras automatizaciones hasta la gestión de operaciones complejas, con sistemas capaces de crecer en volumen, sedes e integraciones.</p>
         </article>
       </div>

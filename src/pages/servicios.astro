@@ -1,4 +1,8 @@
 ---
+// Kenny Bustillo 04/12/2026
+// Astro genera /servicios/ a partir de este archivo. Importo los textos
+// desde data/services.ts. Así puedo editar una oferta en su lista y reutilizar
+// la misma plantilla para todas las tarjetas.
 import Icon from '../components/Icon.astro';
 import { servicios } from '../data/services';
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -9,8 +13,10 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   currentPath="servicios/"
 >
   {/* Kenny Bustillo 04/12/2026
-      Cada tarjeta conserva el id que recibe desde el globo. Al desplegarla
-      aparecen el alcance del trabajo y los entregables. */}
+      Con map genero un details por servicio. summary contiene la parte que
+      siempre se ve. El navegador muestra el detalle al tocarla. El índice
+      empieza en 0 y forma el id servicio-N que usan los enlaces del globo.
+      Dentro del detalle, otro map convierte cada entregable en un elemento de lista. */}
   <section id="servicios" class="section services" aria-labelledby="servicios-titulo">
     <div class="shell">
       <div class="eyebrow"><i></i> Servicios</div>
@@ -40,8 +46,10 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 </SiteLayout>
 <script>
   // Kenny Bustillo 04/12/2026
-  // Al entrar desde el globo o desde un enlace directo, abro la tarjeta
-  // que corresponde al fragmento y la llevo a la vista después de desplegarla.
+  // Este script se ejecuta en el navegador. location.hash trae lo que sigue
+  // al # en la URL y slice(1) quita ese signo para poder buscar el id. Si
+  // encuentro una tarjeta, la abro y espero al siguiente cuadro para desplazarla
+  // ya desplegada. Hago lo mismo al cargar esta página y al cambiar el fragmento.
   function openLinkedService() {
     const target = document.getElementById(location.hash.slice(1));
     if (!(target instanceof HTMLDetailsElement) || !target.classList.contains('service-card')) return;

@@ -1,13 +1,18 @@
 ---
 // Kenny Bustillo 04/12/2026
-// Cargo las fuentes y los estilos en la plantilla común. Cada página usa
-// el mismo encabezado y pie, y aporta su propio título y descripción.
+// Este layout envuelve las cuatro páginas. Cargo acá fuentes y estilos para que
+// Astro los incluya cada vez que una página use SiteLayout. También importo Icon
+// para los botones y las funciones que arman las rutas del sitio.
 import '@fontsource-variable/instrument-sans/index.css';
 import '@fontsource/space-mono/latin-400.css';
 import '../styles/site.css';
 import Icon from '../components/Icon.astro';
 import { media, sitePath } from '../lib/site';
 
+// Kenny Bustillo 04/12/2026
+// Props es el contrato con cada página. TypeScript revisa que reciba un título,
+// una descripción y una de las rutas permitidas. '' representa Inicio.
+// Astro.props me entrega esos valores cuando se genera la página.
 interface Props {
   title: string;
   description: string;
@@ -19,8 +24,9 @@ const home = sitePath();
 const contact = `${home}#contacto`;
 
 // Kenny Bustillo 04/12/2026
-// Marco la ruta actual en el menú desde Astro. Así funciona al entrar por
-// un enlace directo y también cuando el navegador vuelve a la página anterior.
+// Uso el mismo listado de enlaces en todo el sitio. Al recorrerlo comparo path
+// con currentPath. class:list aplica la clase current solo cuando coinciden.
+// En ese mismo enlace, aria-current informa que es la página que se está viendo.
 const navigation = [
   { label: 'Inicio', path: '' },
   { label: 'Servicios', path: 'servicios/' },
@@ -30,6 +36,9 @@ const navigation = [
 ---
 <!doctype html>
 <html lang="es-HN">
+  {/* Kenny Bustillo 04/12/2026
+      En head van datos que lee el navegador. viewport hace que las medidas CSS
+      se adapten al ancho del teléfono. title y description salen de cada página. */}
   <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -46,6 +55,9 @@ const navigation = [
           <img src={media('simbolo.webp')} width="43" height="37" alt=""/>
           <img src={media('marca.webp')} width="115" height="26" alt="KADAN Technology Group"/>
         </a>
+        {/* Kenny Bustillo 04/12/2026
+            CSS muestra este botón en móvil. aria-controls apunta al id del nav.
+            El script al final del layout actualiza aria-expanded al abrir o cerrar. */}
         <button class="hamb" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
           <Icon name="menu"/>
         </button>
@@ -61,6 +73,9 @@ const navigation = [
       </div>
     </header>
     <main id="contenido">
+      {/* Kenny Bustillo 04/12/2026
+          El slot es el espacio donde Astro coloca lo que cada página escribió
+          dentro de SiteLayout. El enlace «Saltar al contenido» apunta a este main. */}
       <slot/>
     </main>
     <footer>
@@ -72,6 +87,9 @@ const navigation = [
         <a href={`${home}#inicio`}>Volver al inicio</a>
       </div>
     </footer>
+    {/* Kenny Bustillo 04/12/2026
+        Este script sí se ejecuta en el navegador. Astro lo prepara junto con
+        sus imports para que pueda escuchar el botón y los enlaces del menú. */}
     <script>import '../scripts/site';</script>
   </body>
 </html>

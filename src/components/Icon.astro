@@ -1,7 +1,8 @@
 ---
 // Kenny Bustillo 04/12/2026
-// Este componente recibe el nombre del ícono y un tamaño opcional. Busco sus
-// trazos en el catálogo y los dibujo en un cuadro de 24 por 24 unidades.
+// Al escribir <Icon name="mail" size={18}/>, Astro pasa esos valores en Props.
+// Uso name para buscar el trazo en paths. El viewBox siempre mide 24 por 24
+// unidades y size define el tamaño visible en píxeles. Si lo omito, uso 24.
 interface Props {name: string; size?: number}
 const { name, size = 24 } = Astro.props;
 const paths: Record<string,string> = {

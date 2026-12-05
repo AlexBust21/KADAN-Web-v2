@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 /* Kenny Bustillo 04/12/2026
- * Acá concentro los colores y las tipografías. El resto de las reglas toma
- * estos valores para mantener la misma apariencia en toda la página.
+ * SiteLayout importa este archivo para todas las páginas. En :root guardo
+ * colores y tipografías con nombres que puedo reutilizar con var(). Las
+ * reglas de cada sección vienen primero y los ajustes por ancho van al final.
  */
 :root{color-scheme:dark;--ink:#090809;--wine:#6d001a;--light:#fff;--quiet:#bdb6b8;--line:#ffffff24;--mono:"Space Mono",monospace;--font:"Instrument Sans Variable",Arial,sans-serif}
 
@@ -286,6 +287,10 @@ header{position:sticky;top:0;z-index:10;background:#080708f2;border-bottom:1px s
   border-radius: 8px;
 }
 
+.gallery-enlarge {
+  display: none;
+}
+
 .product-screen figcaption {
   display: flex;
   flex-wrap: wrap;
@@ -476,6 +481,7 @@ header{position:sticky;top:0;z-index:10;background:#080708f2;border-bottom:1px s
   display: block;
   width: 100%;
   cursor: zoom-out;
+  touch-action: pan-y pinch-zoom;
 }
 
 .product-preview-image:focus-visible {
@@ -488,25 +494,6 @@ header{position:sticky;top:0;z-index:10;background:#080708f2;border-bottom:1px s
   height: auto;
   max-height: calc(100dvh - 90px);
   object-fit: contain;
-}
-
-@media (max-width: 540px) {
-  .product-preview-body {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .product-preview-picture {
-    grid-row: 1;
-    grid-column: 1 / -1;
-  }
-
-  .product-preview-step:last-child {
-    justify-self: end;
-  }
-
-  .product-preview img {
-    max-height: calc(100dvh - 150px);
-  }
 }
 
 .product-modules {
@@ -547,12 +534,13 @@ header{position:sticky;top:0;z-index:10;background:#080708f2;border-bottom:1px s
 }
 
 .module-card h4,
-.experience-grid h3 {
+.section .experience-grid h2 {
   margin: 0 0 8px;
   color: #f5e6ec;
   font-size: 1.12rem;
   font-weight: 650;
   line-height: 1.25;
+  letter-spacing: normal;
 }
 
 .module-card p,
@@ -656,11 +644,12 @@ header{position:sticky;top:0;z-index:10;background:#080708f2;border-bottom:1px s
   background: linear-gradient(145deg, #2d141d, #161015 70%);
 }
 
-.purpose-grid h3 {
+.section .purpose-grid h2 {
   margin-bottom: 11px;
   color: #ffe3ed;
   font-size: clamp(1.55rem, 2.7vw, 2.2rem);
   font-weight: 610;
+  line-height: 1.2;
   letter-spacing: -.04em;
 }
 
@@ -702,12 +691,6 @@ footer span{gap:7px}
 @media(max-width:850px){.navrow{height:65px}.hero-inner{min-height:455px}.intro>p{max-width:370px}.section{padding:60px 0}.section-head{align-items:start}.section-head>p{max-width:250px}}
 
 /* Kenny Bustillo 04/12/2026
- * En móvil el menú se abre con la clase open. Paso la portada y Contacto a
- * una columna y reduzco los espacios para que el contenido respire.
- */
-@media(max-width:700px){html{scroll-padding-top:68px}.shell{width:89%}.navrow{height:61px;gap:12px}.brand img:first-child:not(:last-child){width:31px}.brand img:nth-child(2){width:92px}.nav-cta{margin-left:auto;font-size:.82rem;padding:7px 12px}.hamb{display:grid;place-items:center;order:3;width:37px;height:37px;border:1px solid var(--line);border-radius:7px;background:#171316}nav{position:absolute;top:100%;left:0;right:0;height:auto;display:none;align-items:stretch;gap:0;background:#100c0efc;padding:8px 5.5% 16px;border-bottom:1px solid var(--line)}nav.open{display:flex;flex-direction:column}nav a{padding:12px 0}nav a.current:after{width:4px;height:4px;position:static;margin-left:8px;border-radius:50%}.hero-inner{display:flex;flex-direction:column;padding:38px 0 0;min-height:0;align-items:stretch}.hero-grid{background-size:42px 42px}.hero{background:radial-gradient(ellipse at 68% 70%,#300a14,transparent 56%),#090809}.intro>p{max-width:440px}.eyebrow{font-size:.72rem}.hero h1{font-size:clamp(3.6rem,13vw,5.1rem);margin:17px 0 16px}.actions{margin-top:21px;gap:8px}.btn{font-size:.88rem;padding:10px 14px}.art{position:relative;top:auto;right:auto;width:112%;margin:-5px -6% -12px;height:clamp(225px,57vw,330px)}.hero-foot{padding:6px 0 13px}.section{padding:47px 0}.section-head{display:block;margin:14px 0 21px}.section-head>p{margin-top:12px;max-width:440px}.section h2{font-size:2.75rem}.contact-in{grid-template-columns:1fr;gap:18px}footer .shell{flex-wrap:wrap;font-size:.82rem}footer .brand img{width:84px}}
-
-/* Kenny Bustillo 04/12/2026
  * Cuando el sistema pide menos movimiento, quito el desplazamiento suave y las
  * transiciones de los botones y del signo de expansión.
  */
@@ -736,14 +719,9 @@ footer span{gap:7px}
 .service-list details{scroll-margin-top:12px}
 
 /* Kenny Bustillo 04/12/2026
- * En móvil el dibujo queda debajo del texto. Dejo los enlaces con al menos 42
- * px de alto y ajusto el tamaño y la distancia de las etiquetas.
- */
-@media(max-width:700px){.art{right:auto;top:auto;width:112%;height:auto;margin:17px -6% 6px}.network-link{height:max(42px,14%)}.network-link span{top:88%;font-size:clamp(.65rem,2.75cqw,.84rem)}.network-link[data-node=brain] span{top:100%}}
-
-/* Kenny Bustillo 04/12/2026
- * En tabletas paso servicios y módulos a dos columnas. En teléfonos dejo
- * las tarjetas en una columna para conservar los resúmenes y el detalle.
+ * max-width activa estas reglas cuando la ventana tiene hasta el ancho
+ * indicado. Empiezo con tabletas y dejo al final las reglas del teléfono.
+ * minmax(0, 1fr) reparte el espacio sin que un texto ancho empuje la columna.
  */
 @media (max-width: 1050px) {
   .service-list, .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -751,14 +729,217 @@ footer span{gap:7px}
 }
 
 @media (max-width: 760px) {
-  .home-overview, .feature, .experience-grid, .purpose-grid { grid-template-columns: minmax(0, 1fr); }
-  .experience-grid { gap: 18px; }
-  .about-head > p { max-width: 55ch; }
+  /* Kenny Bustillo 04/12/2026
+   * El encabezado sigue fijo al desplazarse. Dejo espacio para que no tape
+   * el destino de los enlaces internos. El menú cae debajo de la barra y
+   * puede desplazarse por dentro cuando el teléfono está de lado.
+   */
+  html { scroll-padding-top: 74px; }
+  .shell { width: calc(100% - 36px); }
+  .navrow { height: 64px; gap: 10px; }
+  .brand img:first-child:not(:last-child) { width: 31px; }
+  .brand img:nth-child(2) { width: 92px; }
+  .nav-cta {
+    min-height: 44px;
+    margin-left: auto;
+    padding: 7px 12px;
+    font-size: .875rem;
+  }
+  .hamb {
+    display: grid;
+    place-items: center;
+    order: 3;
+    flex: 0 0 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #171316;
+  }
+  .hamb[aria-expanded="true"] { background: #431b28; }
+  nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    height: auto;
+    max-height: calc(100dvh - 65px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    overflow-y: auto;
+    padding: 8px 18px 14px;
+    border-bottom: 1px solid var(--line);
+    background: #100c0e;
+  }
+  nav.open { display: flex; }
+  nav a {
+    min-height: 48px;
+    height: auto;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+  nav a.current { background: #311721; }
+  nav a.current::after {
+    position: static;
+    margin-left: auto;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #e58197;
+  }
+  nav a:focus-visible { outline-offset: -3px; }
+
+  /* Kenny Bustillo 04/12/2026
+   * Apilo el texto y el dibujo de Inicio. clamp limita el tamaño del título
+   * en celulares chicos y grandes. El panel conserva su proporción para que
+   * los enlaces sigan alineados con los puntos que dibuja el canvas.
+   */
+  .hero-inner {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 34px 0 0;
+  }
+  .hero-grid { background-size: 42px 42px; }
+  .hero { background: radial-gradient(ellipse at 68% 70%, #300a14, transparent 56%), #090809; }
+  .intro > p { max-width: 440px; }
+  .eyebrow { font-size: .72rem; }
+  .hero h1 {
+    margin: 17px 0 16px;
+    font-size: clamp(3.05rem, 12.1vw, 5.1rem);
+  }
+  .actions { margin-top: 22px; gap: 9px; }
+  .btn { padding: 10px 14px; font-size: .92rem; }
+  .art {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: calc(100% + 24px);
+    height: auto;
+    margin: 16px -12px 4px;
+  }
+  .network-link { width: max(44px, 11%); height: max(44px, 14%); }
+  .network-link span { top: 88%; font-size: clamp(.66rem, 2.75cqw, .84rem); }
+  .network-link[data-node=brain] span { top: 100%; }
+  .hero-foot { gap: 6px 12px; padding: 0 0 8px; }
+  .hero-foot > * { min-height: 44px; font-size: .69rem; }
+
+  /* Kenny Bustillo 04/12/2026
+   * Las introducciones y las tarjetas largas ganan todo el ancho al pasar
+   * a una columna. El borde izquierdo separa las áreas de experiencia y dejo
+   * la misión y la visión como dos bloques para que el texto se lea seguido.
+   */
+  .section { padding: 40px 0; }
+  .section-head { display: block; margin: 14px 0 23px; }
+  .section-head > p,
+  .about-head > p { max-width: 55ch; margin-top: 12px; }
+  .section .page-title,
+  .contact h2 { font-size: clamp(2.38rem, 7.5vw, 3.58rem); }
+  .home-overview, .feature, .experience-grid, .purpose-grid, .contact-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .experience-grid { gap: 10px; }
+  .experience-grid article {
+    padding: 15px 16px;
+    border: 1px solid var(--line);
+    border-left: 2px solid #a34a62;
+    border-radius: 9px;
+    background: #151015;
+  }
+  .purpose-grid { gap: 11px; }
+  .contact-in { gap: 16px; }
+  footer .shell { flex-wrap: wrap; gap: 10px 18px; font-size: .86rem; }
+  footer .brand img { width: 90px; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 @media (max-width: 540px) {
+  /* Kenny Bustillo 04/12/2026
+   * Cada servicio usa una fila propia. Pongo icono, nombre y botón de expansión
+   * arriba, y dejo el resumen debajo. Así el teléfono puede mostrar más de
+   * un servicio sin que todos deban tener la altura del texto más largo.
+   */
   .service-list, .module-grid, .module-directory-groups { grid-template-columns: minmax(0, 1fr); }
+  .service-list { grid-auto-rows: auto; }
   .service-card:first-child { grid-column: auto; }
-  .service-card summary { min-height: 0; padding: 16px; }
+  .service-card summary {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    min-height: 0;
+    gap: 10px;
+    padding: 16px;
+  }
+  .service-icon { grid-area: 1 / 1; width: 36px; height: 36px; }
+  .service-card .expand { grid-area: 1 / 3; }
+  .service-name { grid-area: 1 / 2; font-size: 1.08rem; }
+  .service-card:first-child .service-name { font-size: 1.08rem; }
   .detail { margin-inline: 16px; }
+
+  /* Kenny Bustillo 04/12/2026
+   * En la galería dejo una pista para ampliar la imagen y una fila que reparte
+   * el espacio entre el contador y los botones. En el visor las flechas pasan
+   * debajo de la imagen y ocupan media fila cada una. dvh toma la altura que
+   * queda visible aunque aparezca la barra del navegador.
+   */
+  .product-screen-trigger { padding: 5px; }
+  .gallery-enlarge {
+    display: block;
+    padding: 6px 4px 3px;
+    color: #f5e6ec;
+    font-size: .82rem;
+    text-align: center;
+  }
+  .gallery-caption { flex-basis: 100%; }
+  .gallery-navigation {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 8px;
+  }
+  .gallery-navigation .btn { min-height: 44px; padding-inline: 6px; }
+  .gallery-thumbnails { margin-top: 12px; }
+  .gallery-thumbnails button { flex-basis: 108px; }
+  .product-preview {
+    width: calc(100% - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .product-preview-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-preview-picture { grid-row: 1; grid-column: 1 / -1; }
+  .product-preview-step { width: 100%; }
+  .product-preview img { max-height: calc(100dvh - 150px); }
+}
+
+@media (max-width: 420px) {
+  /* Kenny Bustillo 04/12/2026
+   * En los teléfonos más angostos dejo una acción por fila. Los botones
+   * conservan su texto completo y toda la fila responde al toque.
+   */
+  .actions, .contact-actions { display: grid; }
+  .home-overview .btn, .product-copy .btn { width: 100%; }
+}
+
+@media (max-width: 360px) {
+  /* Kenny Bustillo 04/12/2026
+   * Reduzco el logotipo y los espacios de la barra en celulares de 320 px.
+   * Así caben la marca, Hablemos y el menú sin desplazar la página de lado.
+   * Los botones mantienen al menos 44 px de alto para poder tocarlos.
+   */
+  .navrow { gap: 8px; }
+  .navrow .brand { gap: 6px; }
+  .navrow .brand img:first-child:not(:last-child) { width: 27px; }
+  .navrow .brand img:nth-child(2) { width: 77px; }
+  .nav-cta { padding-inline: 10px; font-size: .82rem; }
+}
+
+@media (max-width: 360px) {
+  /* Kenny Bustillo 04/12/2026
+   * Reduzco el logotipo y los espacios de la barra en celulares de 320 px.
+   * Así caben la marca, Hablemos y el menú sin desplazar la página de lado.
+   * Los botones mantienen al menos 44 px de alto para poder tocarlos.
+   */
+  .navrow { gap: 8px; }
+  .navrow .brand { gap: 6px; }
+  .navrow .brand img:first-child:not(:last-child) { width: 27px; }
+  .navrow .brand img:nth-child(2) { width: 77px; }
+  .nav-cta { padding-inline: 10px; font-size: .82rem; }
 }

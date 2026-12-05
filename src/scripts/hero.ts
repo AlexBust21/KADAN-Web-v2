@@ -1,8 +1,10 @@
 import { renderWorld, connectServices } from './neural-world';
 
 // Kenny Bustillo 04/12/2026
-// El lienzo guarda las medidas visibles en píxeles CSS. Llevo aparte el
-// tiempo de la animación para poder retomarla donde se quedó al pausarla.
+// La portada carga este script en el navegador. Busco el <canvas> que Astro
+// dejó en el HTML y pido su contexto 2D, que tiene las operaciones para dibujar.
+// Guardo el ancho y el alto en píxeles CSS y llevo aparte el tiempo del dibujo
+// para retomar la animación desde el mismo punto al quitar la pausa.
 const canvas = document.querySelector<HTMLCanvasElement>('.art canvas')!;
 const ctx = canvas.getContext('2d');
 const hero = document.querySelector<HTMLElement>('.hero')!;
