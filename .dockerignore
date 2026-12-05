@@ -1,0 +1,12 @@
+# Kenny Bustillo 04/12/2026
+# Envío al compilador solo los archivos que necesita Astro. Las dependencias
+# se instalan dentro de Docker y el contenido de dist/ se genera en la imagen.
+*
+!package.json
+!package-lock.json
+!astro.config.mjs
+!tsconfig.json
+!public/
+!public/**
+!src/
+!src/**

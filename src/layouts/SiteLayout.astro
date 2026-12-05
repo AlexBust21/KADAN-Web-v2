@@ -1,0 +1,77 @@
+---
+// Kenny Bustillo 04/12/2026
+// Cargo las fuentes y los estilos en la plantilla común. Cada página usa
+// el mismo encabezado y pie, y aporta su propio título y descripción.
+import '@fontsource-variable/instrument-sans/index.css';
+import '@fontsource/space-mono/latin-400.css';
+import '../styles/site.css';
+import Icon from '../components/Icon.astro';
+import { media, sitePath } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  currentPath: '' | 'servicios/' | 'cabal-pos/' | 'nosotros/';
+}
+
+const { title, description, currentPath } = Astro.props;
+const home = sitePath();
+const contact = `${home}#contacto`;
+
+// Kenny Bustillo 04/12/2026
+// Marco la ruta actual en el menú desde Astro. Así funciona al entrar por
+// un enlace directo y también cuando el navegador vuelve a la página anterior.
+const navigation = [
+  { label: 'Inicio', path: '' },
+  { label: 'Servicios', path: 'servicios/' },
+  { label: 'Cabal POS', path: 'cabal-pos/' },
+  { label: 'Nosotros', path: 'nosotros/' },
+];
+---
+<!doctype html>
+<html lang="es-HN">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="theme-color" content="#090809"/>
+    <title>{title}</title>
+    <meta name="description" content={description}/>
+    <link rel="icon" href={media('favicon.png')}/>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header>
+      <div class="shell navrow">
+        <a class="brand" href={home} aria-label="KADAN, inicio">
+          <img src={media('simbolo.webp')} width="43" height="37" alt=""/>
+          <img src={media('marca.webp')} width="115" height="26" alt="KADAN Technology Group"/>
+        </a>
+        <button class="hamb" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+          <Icon name="menu"/>
+        </button>
+        <nav id="menu" aria-label="Navegación principal">
+          {navigation.map(({ label, path }) => (
+            <a href={sitePath(path)} class:list={{ current: path === currentPath }} aria-current={path === currentPath ? 'page' : undefined}>
+              {label}
+            </a>
+          ))}
+          <a href={contact}>Contacto</a>
+        </nav>
+        <a class="nav-cta" href={contact}><Icon name="msg" size={17}/>Hablemos</a>
+      </div>
+    </header>
+    <main id="contenido">
+      <slot/>
+    </main>
+    <footer>
+      <div class="shell">
+        <a class="brand" href={home}>
+          <img src={media('marca.webp')} width="106" height="24" alt="KADAN Technology Group, volver al inicio"/>
+        </a>
+        <span><Icon name="pin" size={15}/> Honduras</span>
+        <a href={`${home}#inicio`}>Volver al inicio</a>
+      </div>
+    </footer>
+    <script>import '../scripts/site';</script>
+  </body>
+</html>

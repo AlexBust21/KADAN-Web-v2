@@ -1,0 +1,9 @@
+# Kenny Bustillo 04/12/2026
+# npm vuelve a instalar las dependencias a partir de package-lock.json.
+node_modules/
+
+# Kenny Bustillo 04/12/2026
+# Astro genera el sitio en dist/ y guarda archivos de trabajo en .astro/.
+# GitHub Actions reconstruye el sitio antes de publicarlo.
+dist/
+.astro/

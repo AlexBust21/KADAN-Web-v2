@@ -1,0 +1,54 @@
+---
+import Icon from '../components/Icon.astro';
+import { servicios } from '../data/services';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout
+  title="Servicios de ingeniería de software | KADAN Technology Group"
+  description="Software a la medida, integración de sistemas, automatización, aplicaciones móviles y soporte para empresas."
+  currentPath="servicios/"
+>
+  {/* Kenny Bustillo 04/12/2026
+      Cada tarjeta conserva el id que recibe desde el globo. Al desplegarla
+      aparecen el alcance del trabajo y los entregables. */}
+  <section id="servicios" class="section services" aria-labelledby="servicios-titulo">
+    <div class="shell">
+      <div class="eyebrow"><i></i> Servicios</div>
+      <div class="section-head">
+        <h1 id="servicios-titulo" class="page-title">Ingeniería para tu operación<span>.</span></h1>
+        <p>Explorá qué podemos desarrollar, integrar y poner en marcha para tu empresa.</p>
+      </div>
+      <div class="service-list">
+        {servicios.map((service, index) => (
+          <details class="service-card" id={`servicio-${index}`}>
+            <summary>
+              <span class="service-icon"><Icon name={service.icon} size={23}/></span>
+              <span class="expand"><Icon name="plus" size={17}/></span>
+              <span class="service-name">{service.name}</span>
+              <span class="short">{service.desc}</span>
+            </summary>
+            <div class="detail">
+              <p>{service.detail}</p>
+              <h3>Qué podemos entregar</h3>
+              <ul>{service.scope.map(item => <li>{item}</li>)}</ul>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+<script>
+  // Kenny Bustillo 04/12/2026
+  // Al entrar desde el globo o desde un enlace directo, abro la tarjeta
+  // que corresponde al fragmento y la llevo a la vista después de desplegarla.
+  function openLinkedService() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!(target instanceof HTMLDetailsElement) || !target.classList.contains('service-card')) return;
+    target.open = true;
+    requestAnimationFrame(() => target.scrollIntoView());
+  }
+
+  addEventListener('hashchange', openLinkedService);
+  openLinkedService();
+</script>

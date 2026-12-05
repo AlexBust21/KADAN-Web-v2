@@ -1,0 +1,313 @@
+---
+import Icon from '../components/Icon.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { contactEmail, media } from '../lib/site';
+
+// Kenny Bustillo 04/12/2026
+// Preparo el asunto de la consulta para identificar las solicitudes de Cabal POS.
+const demo = `mailto:${contactEmail}?subject=${encodeURIComponent('Demostración de Cabal POS')}`;
+
+// Kenny Bustillo 04/12/2026
+// Ordeno la galería desde el inicio de sesión hasta los módulos. Las
+// leyendas indican qué se puede ver en cada captura de la instalación demo.
+const capturas = [
+  { file: '01-login', title: 'Inicio de sesión', caption: 'Acceso a Cabal POS con la cuenta del comercio.' },
+  { file: '02-caja', title: 'Punto de venta', caption: 'Búsqueda de productos, carrito y cobro desde caja.' },
+  { file: '03-inventario', title: 'Inventario', caption: 'Existencias por sucursal y controles de stock.' },
+  { file: '04-compras', title: 'Compras', caption: 'Órdenes de compra, proveedores y recepciones.' },
+  { file: '05-catalogo', title: 'Catálogo en línea', caption: 'Vista que recibe el cliente al abrir el catálogo por enlace o QR.' },
+  { file: '06-pedidos', title: 'Pedidos para retiro', caption: 'Preparación, seguimiento y entrega de pedidos.' },
+  { file: '07-productos', title: 'Productos', caption: 'Catálogo interno con códigos, categorías y precios.' },
+  { file: '08-cotizaciones', title: 'Cotizaciones', caption: 'Consulta de cotizaciones y estado antes de llevarlas a venta.' },
+  { file: '09-encargos', title: 'Encargos y apartados', caption: 'Seguimiento de mercancía encargada, abonos y saldos.' },
+  { file: '10-fidelizacion', title: 'Fidelización', caption: 'Configuración de recompensas para clientes del comercio.' },
+  { file: '11-facturas', title: 'Ventas y facturas', caption: 'Historial de ventas y consulta de comprobantes.' },
+  { file: '12-contabilidad', title: 'Contabilidad', caption: 'Resumen contable con accesos al diario y a la conciliación.' },
+  { file: '13-reportes', title: 'Reportes', caption: 'Indicadores de ventas, costos e impuestos del período.' },
+];
+const captureUrl = (file: string) => media(`cabal-pos/${file}.webp`);
+const firstCapture = capturas[0];
+
+// Kenny Bustillo 04/12/2026
+// Presento los flujos de Cabal POS que suelen interesar primero a un
+// comercio. Cada tarjeta explica qué puede hacer el negocio con esa función.
+const destacadosCabal = [
+  {
+    name: 'Punto de venta y turnos',
+    desc: 'Escaneá productos, aceptá pagos mixtos y cuadrá el turno por medio de pago. Con la caja de contingencia habilitada, podés cobrar en efectivo si se interrumpe la conexión.',
+  },
+  {
+    name: 'Inventario y traspasos',
+    desc: 'Consultá qué está disponible, reservado o en tránsito por sucursal. Revisá lotes, vencimientos y conteos, y aprobá o recibí traspasos de mercancía.',
+  },
+  {
+    name: 'Compras y proveedores',
+    desc: 'Prepará órdenes de compra, registrá recepciones parciales y actualizá el costo promedio. Llevá el control de facturas pendientes y pagos a proveedores.',
+  },
+  {
+    name: 'Catálogo en línea y QR',
+    desc: 'Compartí un enlace o QR para que los clientes consulten el catálogo y elijan sucursal. Podés publicarlo para consulta o habilitar pedidos para retiro.',
+  },
+  {
+    name: 'Pedidos para retiro y a domicilio',
+    desc: 'Reservá existencias al registrar el pedido. Confirmá la preparación y el retiro, o controlá el despacho y la entrega cuando estén habilitados los domicilios.',
+  },
+  {
+    name: 'Productos, variantes y combos',
+    desc: 'Importá tu catálogo y administrá variantes, empaques y combos. Registrá las salidas por probadores y muestras cuando el comercio active esa función.',
+  },
+  {
+    name: 'Cotizaciones',
+    desc: 'Armá una cotización desde el carrito, imprimila o guardala como PDF. Si el cliente la acepta, convertí la cotización vigente en una venta vinculada.',
+  },
+  {
+    name: 'Encargos y apartados',
+    desc: 'Fijá el precio acordado, registrá abonos y consultá el saldo antes de entregar. Podés vincular el encargo con una orden de compra y habilitar cuotas pactadas.',
+  },
+  {
+    name: 'Clientes, cartera y fidelización',
+    desc: 'Consultá compras y saldos por cliente, fijá límites de crédito y seguí los cobros pendientes. Configurá recompensas por puntos, sellos o cupones.',
+  },
+  {
+    name: 'Facturación y devoluciones',
+    desc: 'Emití comprobantes internos o configurá facturas y notas de crédito con los rangos autorizados en Honduras. Registrá devoluciones y elegí si las unidades regresan al inventario.',
+  },
+  {
+    name: 'Contabilidad y conciliación',
+    desc: 'Consultá el libro diario, los estados financieros y los cierres mensuales. Conciliá transferencias y liquidaciones de tarjeta con el extracto bancario.',
+  },
+  {
+    name: 'Reportes y control por sucursal',
+    desc: 'Compará ventas, margen y rotación por sucursal. Exportá reportes y revisá quién tiene acceso a cada negocio y qué cambios quedan en auditoría.',
+  },
+];
+
+// Kenny Bustillo 04/12/2026
+// Replico los nombres y grupos del menú comercial de Cabal POS para que
+// se puedan consultar todas sus opciones desde un solo desplegable.
+const menuCabal = [
+  {
+    name: 'Operación',
+    items: [
+      'Resumen', 'Punto de venta', 'Pedidos para retiro', 'Ventas y facturas',
+      'Turnos de caja', 'Pedidos a domicilio', 'Encargos',
+    ],
+  },
+  {
+    name: 'Gestión comercial',
+    items: [
+      'Productos', 'Probadores y muestras', 'Inventario', 'Compras',
+      'Traspasos', 'Clientes', 'Proveedores', 'Cotizaciones',
+    ],
+  },
+  {
+    name: 'Administración',
+    items: ['Accesos a negocios', 'Reportes', 'Contabilidad', 'Fidelización', 'Configuración'],
+  },
+];
+const totalOpcionesCabal = menuCabal.reduce((total, group) => total + group.items.length, 0);
+---
+<SiteLayout
+  title="Cabal POS | Ventas, inventario y gestión comercial | KADAN"
+  description="Conocé los módulos de Cabal POS para caja, inventario por sucursal, compras, catálogo, pedidos y contabilidad."
+  currentPath="cabal-pos/"
+>
+  {/* Kenny Bustillo 04/12/2026
+      Presento Cabal POS con un recorrido por sus pantallas. Las miniaturas
+      permiten elegir un módulo y la captura activa se puede ampliar.
+      Las tarjetas ofrecen un recorrido por las funciones principales.
+      Debajo se puede abrir el menú completo. La demo abre el correo de KADAN. */}
+  <section id="soluciones" class="section product" aria-labelledby="cabal-titulo">
+    <div class="shell">
+      <div class="eyebrow"><i></i> Soluciones</div>
+      <div class="feature">
+        <div class="product-copy">
+          <h1 id="cabal-titulo" class="page-title">Cabal POS<span>.</span></h1>
+          <p class="lead">Ventas, inventario y gestión comercial en un solo sistema.</p>
+          <p>Controlá desde el cobro en caja hasta la compra, la entrega de pedidos y el cierre contable. Cabal POS admite una o varias sucursales y cuenta con versiones para web, Windows y Android.</p>
+          <a class="btn primary" href={demo}>Solicitar demostración</a>
+        </div>
+        <section class="product-screen" id="galeria-cabal" aria-label="Galería de Cabal POS">
+          <figure>
+            <button type="button" id="ampliar-captura" class="product-screen-trigger" aria-haspopup="dialog" aria-controls="visor-cabal" aria-label="Ampliar la captura seleccionada">
+              <img id="cabal-captura" src={captureUrl(firstCapture.file)} width="1440" height="900" alt={firstCapture.title} decoding="async"/>
+            </button>
+            <figcaption>
+              <div class="gallery-caption" aria-live="polite">
+                <strong id="cabal-captura-titulo">{firstCapture.title}</strong>
+                <p id="cabal-captura-leyenda">{firstCapture.caption}</p>
+              </div>
+              <div class="gallery-navigation" role="group" aria-label="Cambiar captura">
+                <button class="btn secondary" type="button" id="cabal-captura-anterior" disabled>Anterior</button>
+                <span id="cabal-captura-indice">1 de {capturas.length}</span>
+                <button class="btn secondary" type="button" id="cabal-captura-siguiente">Siguiente</button>
+              </div>
+            </figcaption>
+          </figure>
+          <div class="gallery-thumbnails" id="cabal-miniaturas" role="group" aria-label="Pantallas de Cabal POS">
+            {capturas.map((capture, index) => (
+              <button
+                type="button"
+                aria-pressed={index === 0 ? 'true' : 'false'}
+                data-image={captureUrl(capture.file)}
+                data-title={capture.title}
+                data-caption={capture.caption}
+              >
+                <img src={captureUrl(capture.file)} width="112" height="70" alt="" loading="lazy" decoding="async"/>
+                <span>{capture.title}</span>
+              </button>
+            ))}
+          </div>
+          <p class="gallery-note">Capturas de Cabal POS con datos de demostración.</p>
+        </section>
+      </div>
+      <section class="product-modules" aria-labelledby="modulos-cabal">
+        <h3 id="modulos-cabal">Módulos y funciones de Cabal POS</h3>
+        <p class="module-context">La disponibilidad de las funciones depende de la configuración del comercio y los permisos de cada usuario.</p>
+        <div class="module-grid">
+          {destacadosCabal.map(area => (
+            <article class="module-card">
+              <h4>{area.name}</h4>
+              <p>{area.desc}</p>
+            </article>
+          ))}
+        </div>
+        <details class="module-directory">
+          <summary>
+            Ver las {totalOpcionesCabal} opciones del menú comercial
+            <span class="expand"><Icon name="plus" size={17}/></span>
+          </summary>
+          <div class="module-directory-groups">
+            {menuCabal.map(group => (
+              <section>
+                <h4>{group.name}</h4>
+                <ul>{group.items.map(item => <li>{item}</li>)}</ul>
+              </section>
+            ))}
+          </div>
+        </details>
+      </section>
+    </div>
+  </section>
+
+  {/* Kenny Bustillo 04/12/2026
+      Las flechas cambian de captura dentro del diálogo. El botón Cerrar y
+      la imagen ampliada siguen cerrando el visor con el formulario nativo. */}
+  <dialog class="product-preview" id="visor-cabal" aria-labelledby="visor-cabal-titulo">
+    <div class="product-preview-content">
+      <div class="product-preview-header">
+        <div aria-live="polite">
+          <h2 id="visor-cabal-titulo">{firstCapture.title}</h2>
+          <p id="visor-cabal-indice" class="product-preview-counter">1 de {capturas.length}</p>
+        </div>
+        <form method="dialog">
+          <button class="btn secondary" type="submit" autofocus><Icon name="close" size={17}/>Cerrar</button>
+        </form>
+      </div>
+      <div class="product-preview-body">
+        <button class="product-preview-step" id="visor-cabal-anterior" type="button" aria-label="Captura anterior" aria-disabled="true">
+          <Icon name="chevron-left"/>
+        </button>
+        <form class="product-preview-picture" method="dialog">
+          <button class="product-preview-image" type="submit" aria-label="Cerrar la captura ampliada">
+            <img id="visor-cabal-imagen" src={captureUrl(firstCapture.file)} width="1440" height="900" alt={firstCapture.title} decoding="async"/>
+          </button>
+        </form>
+        <button class="product-preview-step" id="visor-cabal-siguiente" type="button" aria-label="Captura siguiente" aria-disabled="false">
+          <Icon name="chevron-right"/>
+        </button>
+      </div>
+    </div>
+  </dialog>
+</SiteLayout>
+<script>
+  // Kenny Bustillo 04/12/2026
+  // Identifico el botón que amplía la captura y las partes del diálogo que
+  // se actualizan al cambiar de pantalla.
+  const trigger = document.querySelector<HTMLButtonElement>('#ampliar-captura')!;
+  const preview = document.querySelector<HTMLDialogElement>('#visor-cabal')!;
+  const previewImage = document.querySelector<HTMLImageElement>('#visor-cabal-imagen')!;
+  const previewTitle = document.querySelector<HTMLElement>('#visor-cabal-titulo')!;
+  const previewCounter = document.querySelector<HTMLElement>('#visor-cabal-indice')!;
+  const previewPrevious = document.querySelector<HTMLButtonElement>('#visor-cabal-anterior')!;
+  const previewNext = document.querySelector<HTMLButtonElement>('#visor-cabal-siguiente')!;
+
+  // Kenny Bustillo 04/12/2026
+  // Elijo la captura a partir de la miniatura activa. Mantengo sincronizados
+  // la imagen, su leyenda, el contador y los controles anterior y siguiente.
+  const image = document.querySelector<HTMLImageElement>('#cabal-captura')!;
+  const title = document.querySelector<HTMLElement>('#cabal-captura-titulo')!;
+  const caption = document.querySelector<HTMLElement>('#cabal-captura-leyenda')!;
+  const counter = document.querySelector<HTMLElement>('#cabal-captura-indice')!;
+  const previous = document.querySelector<HTMLButtonElement>('#cabal-captura-anterior')!;
+  const next = document.querySelector<HTMLButtonElement>('#cabal-captura-siguiente')!;
+  const thumbnails = document.querySelector<HTMLElement>('#cabal-miniaturas')!;
+  const slides = Array.from(thumbnails.querySelectorAll<HTMLButtonElement>('button'));
+  let selected = 0;
+
+  function showCapture(index: number) {
+    const slide = slides[index];
+    if (!slide) return;
+
+    slides[selected].setAttribute('aria-pressed', 'false');
+    selected = index;
+    slide.setAttribute('aria-pressed', 'true');
+    image.src = slide.dataset.image!;
+    image.alt = slide.dataset.title!;
+    title.textContent = image.alt;
+    caption.textContent = slide.dataset.caption!;
+    counter.textContent = `${index + 1} de ${slides.length}`;
+    previous.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+    if (preview.open) updatePreview();
+
+    // Kenny Bustillo 04/12/2026
+    // Si la miniatura activa queda fuera de la fila visible, desplazo la
+    // tira hacia ese lado lo necesario para volver a mostrarla.
+    const strip = thumbnails.getBoundingClientRect();
+    const thumbnail = slide.getBoundingClientRect();
+    if (thumbnail.left < strip.left) thumbnails.scrollBy({ left: thumbnail.left - strip.left });
+    if (thumbnail.right > strip.right) thumbnails.scrollBy({ left: thumbnail.right - strip.right });
+  }
+
+  slides.forEach((slide, index) => slide.addEventListener('click', () => showCapture(index)));
+  previous.addEventListener('click', () => showCapture(selected - 1));
+  next.addEventListener('click', () => showCapture(selected + 1));
+
+  // Kenny Bustillo 04/12/2026
+  // Actualizo el título, la imagen y las flechas al abrir el visor y al
+  // cambiar de captura dentro de él. Así ambas vistas quedan en el mismo paso.
+  // aria-disabled anuncia el límite del recorrido y conserva el foco en la flecha.
+  function updatePreview() {
+    previewImage.src = image.src;
+    previewImage.alt = image.alt;
+    previewTitle.textContent = image.alt;
+    previewCounter.textContent = counter.textContent;
+    previewPrevious.setAttribute('aria-disabled', String(previous.disabled));
+    previewNext.setAttribute('aria-disabled', String(next.disabled));
+  }
+
+  trigger.addEventListener('click', () => {
+    updatePreview();
+    preview.showModal();
+  });
+  previewPrevious.addEventListener('click', () => showCapture(selected - 1));
+  previewNext.addEventListener('click', () => showCapture(selected + 1));
+
+  // Kenny Bustillo 04/12/2026
+  // Leo las flechas del teclado solo dentro del visor. En el primer y el
+  // último paso, showCapture ignora las posiciones que quedan fuera.
+  preview.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showCapture(selected + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+
+  // Kenny Bustillo 04/12/2026
+  // Un clic en el fondo llega al diálogo. Al cerrarlo por cualquier medio,
+  // devuelvo el foco al botón que amplió la captura y conservo la posición.
+  preview.addEventListener('click', event => {
+    if (event.target === preview) preview.close();
+  });
+  preview.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+</script>

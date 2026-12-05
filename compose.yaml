@@ -1,0 +1,9 @@
+name: kadan-preview
+services:
+  web:
+    # Kenny Bustillo 04/12/2026
+    # Compilo la versión del sitio que está en esta carpeta y conecto la vista
+    # previa al puerto 4322 de esta computadora para revisarla en el navegador.
+    build: .
+    ports:
+      - "127.0.0.1:4322:8080"

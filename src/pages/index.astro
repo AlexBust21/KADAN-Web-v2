@@ -1,0 +1,112 @@
+---
+import Icon from '../components/Icon.astro';
+import { servicios } from '../data/services';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { contactEmail, sitePath } from '../lib/site';
+
+const servicesUrl = sitePath('servicios/');
+const cabalUrl = sitePath('cabal-pos/');
+
+// Kenny Bustillo 04/12/2026
+// x e y ubican cada enlace en el lienzo de 640 por 435. La plantilla pasa
+// esos valores a porcentajes para que el enlace se mueva junto al dibujo
+// al cambiar de tamaño. service indica qué detalle abre cada punto en la página de Servicios.
+const constelaciones = [
+ {key:'brain',label:'Automatización e IA',x:320,y:49,service:2},
+ {key:'software',label:'Software',x:120,y:111,service:0},
+ {key:'integration',label:'Integraciones',x:520,y:111,service:1},
+ {key:'cloud',label:'Nube',x:65,y:247,service:4},
+ {key:'mobile',label:'Apps móviles',x:575,y:247,service:3},
+ {key:'shield',label:'Ciberseguridad',x:137,y:369,service:5},
+ {key:'infra',label:'Infraestructura y soporte',x:500,y:369,service:6}
+];
+---
+<SiteLayout
+  title="KADAN Technology Group | Software a la medida en Honduras"
+  description="KADAN desarrolla software empresarial, integración de sistemas y automatización desde Honduras."
+  currentPath=""
+>
+  {/* Kenny Bustillo 04/12/2026
+      La portada presenta el trabajo de KADAN. Cada punto del globo conserva
+      su posición y enlaza al detalle correspondiente en Servicios. */}
+  <section class="hero" id="inicio" aria-labelledby="titulo">
+    <div class="hero-grid"></div>
+    <div class="shell hero-inner">
+      <div class="intro">
+        <div class="eyebrow"><i></i> Ingeniería de software</div>
+        <h1 id="titulo">Software<br/><span>a la medida.</span></h1>
+        <p>Desarrollamos aplicaciones, conectamos tus sistemas y automatizamos el trabajo que hoy hacés a mano.</p>
+        <div class="actions">
+          <a class="btn primary" href="#contacto"><Icon name="msg" size={18}/>Hablemos de tu proyecto</a>
+          <a class="btn secondary" href={cabalUrl}>Conocer Cabal POS</a>
+        </div>
+      </div>
+      <div class="art">
+        <div class="network-panel" role="group" aria-label="Mundo neuronal conectado a los servicios de KADAN">
+          <canvas aria-hidden="true"></canvas>
+          {constelaciones.map(node => (
+            <a
+              class="network-link"
+              data-node={node.key}
+              href={`${servicesUrl}#servicio-${node.service}`}
+              aria-label={`Explorar ${servicios[node.service].name}`}
+              style={`--nx:${node.x / 640 * 100}%;--ny:${node.y / 435 * 100}%`}
+            ><span>{node.label}</span></a>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="shell hero-foot">
+      <a class="scroll" href={servicesUrl}><span class="mouse"></span>Explorar servicios</a>
+      <button class="motion" type="button" aria-label="Pausar animación" aria-pressed="false">
+        <Icon name="pause" size={13}/><span>Animación activa</span>
+      </button>
+    </div>
+  </section>
+
+  {/* Kenny Bustillo 04/12/2026
+      Dejo un resumen y un enlace para cada página. Los ids conservan los
+      destinos de los enlaces anteriores a secciones de la portada. */}
+  <section class="section" aria-label="Servicios, Cabal POS y Nosotros">
+    <div class="shell home-overview">
+      <article id="servicios">
+        <h2>Servicios</h2>
+        <p>Software a la medida, integración de sistemas y automatización, desde el diseño hasta la puesta en marcha.</p>
+        <a class="btn secondary" href={servicesUrl}>Explorar servicios</a>
+      </article>
+      <article id="soluciones">
+        <h2>Cabal POS</h2>
+        <p>Controlá ventas, inventario y compras en una o varias sucursales, desde caja hasta el cierre contable.</p>
+        <a class="btn secondary" href={cabalUrl}>Ver módulos de Cabal POS</a>
+      </article>
+      <article id="equipo">
+        <h2>Nosotros</h2>
+        <p>Ingeniería de software desde Honduras, con experiencia en sistemas de gestión e incidentes en producción.</p>
+        <a class="btn secondary" href={sitePath('nosotros/')}>Conocer a KADAN</a>
+      </article>
+    </div>
+  </section>
+
+  {/* Kenny Bustillo 04/12/2026
+      Mantengo visible el botón de WhatsApp mientras se define el número de
+      contacto. El correo recibe las consultas durante ese tiempo. */}
+  <section id="contacto" class="contact section" aria-labelledby="contacto-titulo">
+    <div class="shell contact-in">
+      <div>
+        <div class="eyebrow"><i></i> Contacto</div>
+        <h2 id="contacto-titulo">Contanos sobre<br/>tu proyecto<span>.</span></h2>
+      </div>
+      <div>
+        <p>¿Qué proceso de tu empresa te gustaría mejorar? Escribinos y lo conversamos.</p>
+        <div class="contact-actions">
+          <a class="btn primary" href={`mailto:${contactEmail}`}><Icon name="mail" size={18}/>{contactEmail}</a>
+          <button class="btn secondary" type="button" aria-describedby="whatsapp-estado" disabled>
+            <Icon name="msg" size={18}/>WhatsApp
+          </button>
+        </div>
+        <p id="whatsapp-estado" class="contact-status">WhatsApp temporalmente no disponible.</p>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+<script>import '../scripts/hero';</script>

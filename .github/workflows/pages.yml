@@ -1,0 +1,53 @@
+name: Publicar en GitHub Pages
+
+# Kenny Bustillo 04/12/2026
+# Los cambios en main disparan la publicación. También puedo iniciarla desde Actions.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+# Kenny Bustillo 04/12/2026
+# El flujo puede leer el repositorio y publicar en Pages. GitHub emite un token de
+# identidad para autorizar el despliegue en el entorno github-pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+# Kenny Bustillo 04/12/2026
+# Uso un solo grupo para evitar dos publicaciones simultáneas. Si ya hay una
+# en curso, la dejo terminar.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      # Kenny Bustillo 04/12/2026
+      # Descargo el código del commit, preparo Node 24 e instalo las versiones del lockfile.
+      # Las acciones también usan el entorno de ejecución Node 24 de GitHub.
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Kenny Bustillo 04/12/2026
+      # Leo la ruta base que asigna Pages y se la paso a Astro para que sus
+      # archivos se puedan abrir desde la URL que tendrá el sitio publicado.
+      - uses: actions/configure-pages@v6
+        id: paginas
+      - run: npm run build
+        env:
+          SITE_BASE: ${{ steps.paginas.outputs.base_path }}
+      # Kenny Bustillo 04/12/2026
+      # Empaqueto dist/ y publico ese artefacto. El paso publicar también
+      # devuelve la URL que Actions muestra para el entorno github-pages.
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v5
+        id: publicar

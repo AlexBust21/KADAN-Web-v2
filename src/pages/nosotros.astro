@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+// Kenny Bustillo 04/12/2026
+// Organizo la experiencia como capacidades del equipo. Cada texto explica
+// qué aporta esa experiencia a un proyecto de KADAN.
+const experiencia = [
+  {
+    name: 'Sistemas financieros y de gestión',
+    desc: 'Experiencia con sistemas que requieren controles sobre permisos, movimientos y reportes, y que respaldan decisiones operativas y financieras.',
+  },
+  {
+    name: 'Desarrollo e integración',
+    desc: 'Construimos aplicaciones empresariales y móviles, conectamos plataformas e incorporamos automatización en los puntos donde aporta valor medible.',
+  },
+  {
+    name: 'Operación en producción',
+    desc: 'Atendemos incidentes, investigamos fallas y documentamos la recuperación para que las aplicaciones formen parte de una operación sostenible.',
+  },
+];
+---
+<SiteLayout
+  title="Nosotros | KADAN Technology Group"
+  description="Conocé la experiencia, misión y visión del equipo hondureño de ingeniería de software de KADAN Technology Group."
+  currentPath="nosotros/"
+>
+  {/* Kenny Bustillo 04/12/2026
+      Presento la experiencia de KADAN por áreas de trabajo. La misión explica
+      lo que resolvemos hoy y la visión marca el alcance que buscamos en la región. */}
+  <section id="equipo" class="section about" aria-labelledby="equipo-titulo">
+    <div class="shell">
+      <div class="eyebrow"><i></i> KADAN Technology Group</div>
+      <div class="section-head about-head">
+        <h1 id="equipo-titulo" class="page-title">Quiénes somos<span>.</span></h1>
+        <p>Somos un equipo hondureño de ingeniería de software con formación en sistemas y dirección empresarial. Conocemos el trabajo de llevar una aplicación a producción y responder cuando de ella dependen el equipo y la operación.</p>
+      </div>
+      <div class="experience-grid">
+        {experiencia.map(area => (
+          <article>
+            <h3>{area.name}</h3>
+            <p>{area.desc}</p>
+          </article>
+        ))}
+      </div>
+      <div class="purpose-grid">
+        <article>
+          <h3>Misión</h3>
+          <p>Diseñamos e integramos software empresarial a partir de cómo opera cada organización. Convertimos procesos críticos en flujos trazables, conectamos la información entre áreas y automatizamos tareas repetitivas para que los equipos puedan operar con control y tomar decisiones con datos confiables.</p>
+        </article>
+        <article>
+          <h3>Visión</h3>
+          <p>Consolidar a KADAN, desde Honduras, como un referente centroamericano en arquitectura e integración de software empresarial. Buscamos ser el socio tecnológico que acompaña a las empresas desde sus primeras automatizaciones hasta la gestión de operaciones complejas, con sistemas capaces de crecer en volumen, sedes e integraciones.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
